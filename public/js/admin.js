@@ -2165,11 +2165,13 @@ function handleAction(button, event) {
 }
 
 function bindShell() {
-  $('#logoutBtn')?.addEventListener('click', async () => {
+  const logout = async () => {
     try { await api('/api/auth/logout', { method: 'POST' }); } catch { /* noop */ }
     stopLive();
     location.href = '/';
-  });
+  };
+  $('#logoutBtn')?.addEventListener('click', logout);
+  $('#logoutTop')?.addEventListener('click', logout);
 
   const toggle = $('#sideToggle');
   const side = $('#admSide');
@@ -2290,7 +2292,7 @@ async function init() {
     link.querySelector('.nav-ico').innerHTML = icon(map[link.dataset.view] || 'dashboard', 15);
   });
   $('.adm-share .nav-ico').innerHTML = icon('external', 15);
-  $('#logoutBtn').innerHTML = icon('logout', 15);
+  $$('.adm-out-ico').forEach(node => { node.innerHTML = icon('logout', 15); });
   $('#sideToggle').innerHTML = icon('menu', 17);
   $('#notifGlyph').innerHTML = icon('bell', 17);
   $('#newApptBtn').innerHTML = `${icon('plus', 14)} Novo agendamento`;
