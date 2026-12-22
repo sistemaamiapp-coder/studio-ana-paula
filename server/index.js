@@ -7,6 +7,7 @@ import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import { application } from '../functions/routes.mjs';
+import { isClientPage, offlinePage, sitePresence } from '../functions/site-control.mjs';
 import { createFakeDb } from '../dev/fake-db.mjs';
 import { createFakeStorage } from '../dev/fake-storage.mjs';
 
@@ -75,6 +76,14 @@ async function sendWebResponse(response, res) {
 }
 
 async function serveStatic(pathname, res) {
+  if (isClientPage(pathname)) {
+    const presence = await sitePresence(db);
+    if (presence.offline) {
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+      res.end(offlinePage(presence));
+      return;
+    }
+  }
   let decoded;
   try {
     decoded = decodeURIComponent(pathname);

@@ -111,7 +111,7 @@ async function main() {
     await waitForServer();
   }
 
-  for (const path of ['/', '/admin.html', '/agendar.html', '/minha-conta.html']) {
+  for (const path of ['/', '/admin.html', '/agendar.html', '/minha-conta.html', '/controle.html']) {
     const res = await page(path);
     assert.equal(res.status, 200, `${path} não abriu`);
   }
@@ -175,6 +175,37 @@ async function main() {
   assert.equal(badEmail.status, 400, 'E-mail inválido deveria ser recusado');
   const clientSettings = await call('/api/admin/settings');
   assert.equal(clientSettings.status, 401, 'contato do site não pode ser lido sem login de admin');
+
+  const statusAnon = await call('/api/admin/site-status');
+  assert.equal(statusAnon.status, 401, 'estado do site não pode ser lido sem login de admin');
+  const statusOn = await call('/api/admin/site-status', { cookie: adminCookie });
+  assert.equal(statusOn.status, 200);
+  assert.equal(statusOn.data.offline, false, 'o site deveria estar no ar por padrão');
+  try {
+    const off = await call('/api/admin/site-status', { method: 'POST', cookie: adminCookie, body: { offline: true } });
+    assert.equal(off.status, 200, `desligar o site falhou: ${JSON.stringify(off.data)}`);
+    assert.equal(off.data.offline, true);
+    for (const path of ['/', '/agendar.html', '/minha-conta.html']) {
+      const res = await page(path);
+      const html = await res.text();
+      assert.equal(res.status, 200, `${path} não abriu com o site desligado`);
+      assert.match(html, /Estamos fora do ar agora/, `${path} deveria mostrar o aviso de manutenção`);
+    }
+    for (const path of ['/admin', '/controle']) {
+      const res = await page(path);
+      const html = await res.text();
+      assert.equal(res.status, 200, `${path} deveria continuar aberto com o site desligado`);
+      assert.doesNotMatch(html, /Estamos fora do ar agora/, `${path} não deveria virar aviso de manutenção`);
+    }
+  } finally {
+    const back = await call('/api/admin/site-status', { method: 'POST', cookie: adminCookie, body: { offline: false } });
+    assert.equal(back.status, 200, 'religar o site falhou');
+    assert.equal(back.data.offline, false);
+  }
+  const restored = await page('/');
+  const restoredHtml = await restored.text();
+  assert.equal(restored.status, 200);
+  assert.doesNotMatch(restoredHtml, /Estamos fora do ar agora/, 'o site deveria voltar ao normal após religar');
 
   const identity = { name: 'Teste Automatizado Silva', phone: '21977776666' };
   const serviceId = site.data.services[0].id;

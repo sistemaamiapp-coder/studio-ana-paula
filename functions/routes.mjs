@@ -2,6 +2,7 @@
 // A mesma lógica de negócio do servidor Express local, adaptada ao banco
 // gerenciado da plataforma (UUID, valores em centavos, sessões por cookie).
 import { verifyUploadedObject } from './storage-validation.mjs';
+import { setSiteOffline, sitePresence } from './site-control.mjs';
 
 function envValue(name) {
   try {
@@ -2016,6 +2017,18 @@ export function application({ db, storage, live }) {
       if (!Object.keys(values).length && body.adminPassword === undefined && body.adminEmail === undefined) fail(400, 'Nenhuma alteração informada.');
       if (Object.keys(values).length) await saveSettings(values);
       return json({ settings: await getSettings() });
+    }
+
+    if (path === '/api/admin/site-status' && method === 'GET') {
+      await requireAdmin(request);
+      return json({ offline: (await sitePresence(db)).offline });
+    }
+
+    if (path === '/api/admin/site-status' && method === 'POST') {
+      await requireAdmin(request);
+      const body = await readBody(request);
+      const offline = await setSiteOffline(db, body.offline === true || body.offline === 'true');
+      return json({ offline });
     }
 
     return json({ error: 'Recurso não encontrado.' }, 404);

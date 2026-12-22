@@ -1,6 +1,7 @@
 // Worker do Cloudflare: API (função edge) em /api e /functions/v1/app,
 // arquivos do site como assets estáticos e upload do portfólio no KV.
 import { application } from '../functions/routes.mjs';
+import { isClientPage, offlinePage, sitePresence } from '../functions/site-control.mjs';
 import { createD1Db } from './d1-db.mjs';
 import { createKvStorage } from './kv-storage.mjs';
 import { LiveHub } from './live-hub.mjs';
@@ -100,6 +101,16 @@ export default {
       const rewritten = new URL(request.url);
       rewritten.pathname = `${API_PREFIX}${url.pathname}`;
       return app(new Request(rewritten, request));
+    }
+
+    if (isClientPage(url.pathname)) {
+      const presence = await sitePresence(db);
+      if (presence.offline) {
+        return new Response(offlinePage(presence), {
+          status: 200,
+          headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }
+        });
+      }
     }
 
     return serveAsset(request, env, url);

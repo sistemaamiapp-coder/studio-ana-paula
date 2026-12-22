@@ -29,7 +29,7 @@ const home = await get('/');
 const homeText = home.status === 200 ? await home.text() : '';
 expect(home.status === 200 && homeText.includes('Ana Paula Souza'), 'página inicial');
 
-for (const page of ['/agendar', '/minha-conta', '/admin.html']) {
+for (const page of ['/agendar', '/minha-conta', '/admin.html', '/controle']) {
   const res = await get(page);
   expect(res.status === 200, `página ${page}`, `status ${res.status}`);
 }
@@ -50,6 +50,9 @@ if (password) {
   if (cookie) {
     const overview = await get('/api/admin/overview', { headers: { cookie } });
     expect(overview.status === 200, 'painel autenticado');
+    const status = await get('/api/admin/site-status', { headers: { cookie } });
+    const statusData = status.status === 200 ? await status.json() : null;
+    expect(status.status === 200 && typeof statusData?.offline === 'boolean', 'controle de disponibilidade do site', `status ${status.status}`);
     await get('/api/auth/logout', { method: 'POST', headers: { cookie } });
   }
 } else {
