@@ -1,6 +1,7 @@
 // Disponibilidade do site para as clientes: quando desligado, as páginas públicas
-// mostram um aviso de manutenção. O painel (/admin, /controle) continua aberto e
-// nenhum dado é apagado — ao religar, tudo volta exatamente como estava.
+// mostram um aviso de manutenção e nada novo pode ser agendado. O painel (/admin,
+// /controle) continua aberto e nenhum dado é apagado — ao religar, tudo volta
+// exatamente como estava.
 
 const SETTING_KEY = 'siteDisabled';
 
@@ -22,6 +23,19 @@ export function normalizePath(pathname) {
 
 export function isClientPage(pathname) {
   return CLIENT_PAGES.has(normalizePath(pathname));
+}
+
+// Agendar, área da cliente e Pix: com o site desligado nada novo entra,
+// mesmo em aba que já estava aberta. O painel usa /api/admin/* e não é afetado.
+const CLIENT_APIS = [
+  /^\/api\/appointments$/,
+  /^\/api\/availability$/,
+  /^\/api\/my(\/|$)/,
+  /^\/api\/deposit(\/|$)/
+];
+
+export function isClientApi(path) {
+  return CLIENT_APIS.some(pattern => pattern.test(path));
 }
 
 export async function sitePresence(db) {

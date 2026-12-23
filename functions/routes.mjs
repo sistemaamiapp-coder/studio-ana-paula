@@ -2,7 +2,7 @@
 // A mesma lógica de negócio do servidor Express local, adaptada ao banco
 // gerenciado da plataforma (UUID, valores em centavos, sessões por cookie).
 import { verifyUploadedObject } from './storage-validation.mjs';
-import { setSiteOffline, sitePresence } from './site-control.mjs';
+import { isClientApi, setSiteOffline, sitePresence } from './site-control.mjs';
 
 function envValue(name) {
   try {
@@ -1026,6 +1026,13 @@ export function application({ db, storage, live }) {
     await ensureSeed();
 
     if (path === '/api/health' && method === 'GET') return json({ ok: true, name: BUSINESS.name });
+
+    if (isClientApi(path) && (await sitePresence(db)).offline) {
+      return json({
+        offline: true,
+        error: 'O site está momentaneamente fora do ar. Fale no WhatsApp para agendar.'
+      }, 503);
+    }
 
     /* ---------- site público ---------- */
     if (path === '/api/site' && method === 'GET') {

@@ -197,11 +197,30 @@ async function main() {
       assert.equal(res.status, 200, `${path} deveria continuar aberto com o site desligado`);
       assert.doesNotMatch(html, /Estamos fora do ar agora/, `${path} não deveria virar aviso de manutenção`);
     }
+
+    const offlineService = site.data.services[0].id;
+    const blockedBooking = await call('/api/appointments', {
+      method: 'POST',
+      body: { name: 'Site Desligado', phone: '21977774444', serviceId: offlineService, date: isoAddDays(3), time: '10:00' }
+    });
+    assert.equal(blockedBooking.status, 503, 'agendamento aberto com o site desligado');
+    assert.equal(blockedBooking.data.offline, true);
+    const blockedAvailability = await call(`/api/availability?date=${isoAddDays(3)}&serviceId=${offlineService}`);
+    assert.equal(blockedAvailability.status, 503, 'disponibilidade aberta com o site desligado');
+    const blockedAccount = await call('/api/my/appointments', { method: 'POST', body: { name: 'Site Desligado', phone: '21977774444' } });
+    assert.equal(blockedAccount.status, 503, 'área da cliente aberta com o site desligado');
+
+    const panelStillOpen = await call('/api/admin/overview', { cookie: adminCookie });
+    assert.equal(panelStillOpen.status, 200, 'painel deveria seguir funcionando com o site desligado');
+    const catalogStillOpen = await call('/api/site');
+    assert.equal(catalogStillOpen.status, 200, 'catálogo continua lendo para o painel');
   } finally {
     const back = await call('/api/admin/site-status', { method: 'POST', cookie: adminCookie, body: { offline: false } });
     assert.equal(back.status, 200, 'religar o site falhou');
     assert.equal(back.data.offline, false);
   }
+  const reopened = await call(`/api/availability?date=${isoAddDays(3)}&serviceId=${site.data.services[0].id}`);
+  assert.equal(reopened.status, 200, 'disponibilidade deveria voltar ao religar');
   const restored = await page('/');
   const restoredHtml = await restored.text();
   assert.equal(restored.status, 200);
