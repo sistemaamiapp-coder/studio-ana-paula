@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#3c2435">
 <title>Controle do site — Studio Ana Paula Souza</title>
 <link rel="icon" href="/img/favicon.svg?v=2" type="image/svg+xml">
@@ -13,98 +13,121 @@
   html, body { margin: 0; }
   body {
     min-height: 100vh; min-height: 100dvh;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
     padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
-    background: #fbf6f2; color: #3c2435;
+    background: #f6ebe5; color: #3c2435;
     font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   .card {
-    width: 100%; max-width: 440px; background: #fff;
-    border: 1px solid #ecdfd8; border-radius: 24px; padding: 28px 24px;
-    box-shadow: 0 18px 44px rgba(60, 36, 53, .09);
+    width: 100%; max-width: 470px; background: #fff;
+    border: 1px solid #ecdfd8; border-radius: 26px; padding: 26px 24px 22px;
+    box-shadow: 0 20px 48px rgba(60, 36, 53, .1);
   }
-  .head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .brand { display: flex; align-items: center; gap: 13px; }
   .mark {
-    width: 48px; height: 48px; flex: none; border-radius: 16px; background: #3c2435;
+    width: 52px; height: 52px; flex: none; border-radius: 17px; background: #3c2435;
     display: grid; place-items: center; color: #f7eae2;
-    font-family: Georgia, 'Times New Roman', serif; font-size: 25px;
+    font-family: Georgia, 'Times New Roman', serif; font-size: 27px;
   }
-  h1 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
-  .sub { margin: 3px 0 0; font-size: 12.5px; line-height: 1.45; color: #8b7886; }
-  label { display: block; margin: 14px 0 6px; font-size: 12px; font-weight: 600; color: #8b7886; }
+  .brand strong { display: block; font-size: 16.5px; font-weight: 650; letter-spacing: -.01em; }
+  .brand span { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: .13em; color: #b09aa8; }
+  .heading { margin: 22px 0 0; }
+  h1 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -.015em; }
+  .lead { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; color: #6f5a68; }
+  .rule { margin: 20px 0; border: 0; border-top: 1px solid #f1e6df; }
+  .who { margin: 0 0 16px; font-size: 12.5px; color: #8b7886; }
+  .who b { color: #3c2435; font-weight: 600; }
+  label { display: block; margin: 0 0 6px; font-size: 12px; font-weight: 600; color: #8b7886; }
+  .field { margin-bottom: 14px; }
   input {
-    width: 100%; padding: 12px 14px; font-size: 15px; color: #3c2435;
+    width: 100%; padding: 13px 14px; font-size: 15px; color: #3c2435; font-family: inherit;
     background: #fdfaf7; border: 1px solid #ecdfd8; border-radius: 14px; outline: none;
-    font-family: inherit;
   }
   input:focus { border-color: #b8526f; box-shadow: 0 0 0 3px rgba(184, 82, 111, .12); }
   .status {
-    display: flex; align-items: flex-start; gap: 12px; margin: 4px 0 6px;
-    padding: 15px 16px; border-radius: 16px; border: 1px solid #ecdfd8; background: #fdfaf7;
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 16px; border-radius: 18px; border: 1px solid #ecdfd8; background: #fdfaf7;
   }
-  .dot { width: 12px; height: 12px; margin-top: 4px; flex: none; border-radius: 50%; background: #c9bcc4; }
-  .status.on .dot { background: #4f9d55; }
-  .status.off .dot { background: #b3261e; }
-  .status b { display: block; font-size: 15px; font-weight: 650; }
-  .status small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: #8b7886; }
-  .actions { display: grid; gap: 10px; margin-top: 18px; }
+  .dot { width: 11px; height: 11px; margin-top: 5px; flex: none; border-radius: 50%; background: #c9bcc4; }
+  .status b { display: block; font-size: 15.5px; font-weight: 650; color: #6f5a68; }
+  .status small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.5; color: #8b7886; }
+  .status.on { border-color: #cfe4d0; background: #f4faf4; }
+  .status.on .dot { background: #4f9d55; box-shadow: 0 0 0 4px rgba(79, 157, 85, .15); }
+  .status.on b { color: #3f7d4e; }
+  .status.off { border-color: #f0d3cf; background: #fdf5f4; }
+  .status.off .dot { background: #c0392b; box-shadow: 0 0 0 4px rgba(192, 57, 43, .15); }
+  .status.off b { color: #b3261e; }
   button {
-    width: 100%; min-height: 48px; padding: 12px 16px; cursor: pointer;
-    border-radius: 14px; border: 1px solid transparent; font-family: inherit;
-    font-size: 14.5px; font-weight: 650; transition: filter .15s, opacity .15s;
+    min-height: 48px; padding: 12px 16px; cursor: pointer; font-family: inherit;
+    border-radius: 14px; border: 1px solid transparent; font-size: 14.5px; font-weight: 650;
+    transition: filter .15s, opacity .15s;
   }
-  button:hover { filter: brightness(1.06); }
-  button:disabled { opacity: .55; cursor: progress; }
-  .btn-primary { background: #b8526f; color: #fff; }
-  .btn-gold { background: #fff; color: #8a6a35; border-color: #e2d3bb; }
-  .btn-off { background: #fff; color: #b3261e; border-color: #ecc9c5; }
+  button:hover:not(:disabled) { filter: brightness(1.05); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .wide { width: 100%; margin-top: 14px; }
+  .btn-primary { width: 100%; background: #b8526f; color: #fff; }
+  .btn-ghost { background: #fff; color: #6f5a68; border-color: #ecdfd8; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .btn-off { background: #c0392b; color: #fff; }
   .btn-on { background: #4f9d55; color: #fff; }
   .msg { margin: 16px 0 0; min-height: 20px; font-size: 13px; line-height: 1.5; color: #8b7886; }
   .msg.error { color: #b3261e; }
   .msg.success { color: #3f7d4e; }
-  .foot {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    margin-top: 20px; padding-top: 16px; border-top: 1px solid #f1e6df;
-  }
+  .foot { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 6px; }
   .foot a, .foot button {
     width: auto; min-height: 0; padding: 0; border: 0; background: none;
     font-size: 12.5px; font-weight: 600; color: #8b7886; text-decoration: none; cursor: pointer;
   }
   .foot a:hover, .foot button:hover { color: #b8526f; filter: none; }
+  .credit { font-size: 11.5px; color: #a795a0; text-align: center; }
   [hidden] { display: none !important; }
+  @media (max-width: 420px) {
+    .card { padding: 22px 18px 18px; }
+    .pair { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
 <main class="card">
-  <header class="head">
+  <div class="brand">
     <span class="mark" aria-hidden="true">A</span>
     <div>
-      <h1>Controle do site</h1>
-      <p class="sub">Studio Ana Paula Souza — desligar e religar o site das clientes sem apagar nada.</p>
+      <strong>Studio Ana Paula Souza</strong>
+      <span>LASH &amp; NAILS STUDIO</span>
     </div>
-  </header>
+  </div>
 
-  <form id="loginForm" autocomplete="on">
-    <label for="email">E-mail do painel</label>
-    <input id="email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="seu e-mail" required>
-    <label for="password">Senha</label>
-    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="sua senha" required>
-    <div class="actions">
-      <button type="submit" class="btn-primary" id="loginBtn">Entrar</button>
+  <div class="heading">
+    <h1>Controle do site</h1>
+    <p class="lead">Desligar o site tira do ar as páginas de agendamento e a área das clientes. Nada é apagado e o login continua funcionando para religar.</p>
+  </div>
+
+  <hr class="rule">
+
+  <form id="loginForm">
+    <div class="field">
+      <label for="email">E-mail do painel</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="seu e-mail" required>
     </div>
+    <div class="field">
+      <label for="password">Senha</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="sua senha" required>
+    </div>
+    <button type="submit" class="btn-primary" id="loginBtn">Entrar no controle</button>
   </form>
 
   <section id="panel" hidden>
+    <p class="who" id="who"></p>
     <div class="status" id="status">
       <span class="dot" aria-hidden="true"></span>
       <span>
         <b id="statusText">Não verificado</b>
-        <small id="statusDetail">Clique em “Verificar estado” para saber como o site está agora.</small>
+        <small id="statusDetail">Toque em “Verificar estado” para saber como o site está agora.</small>
       </span>
     </div>
-    <div class="actions">
-      <button type="button" class="btn-gold" id="btnCheck">Verificar estado</button>
+    <button type="button" class="btn-ghost wide" id="btnCheck">Verificar estado</button>
+    <div class="pair">
       <button type="button" class="btn-off" id="btnOff">Desligar o site</button>
       <button type="button" class="btn-on" id="btnOn">Religar o site</button>
     </div>
@@ -113,25 +136,39 @@
   <p class="msg" id="msg" role="status"></p>
 
   <div class="foot">
-    <a href="/admin">Abrir o painel completo</a>
+    <a href="/admin">Voltar ao painel</a>
     <button type="button" id="logoutBtn" hidden>Sair</button>
   </div>
 </main>
 
+<p class="credit">Studio Ana Paula Souza · agenda, clientes e financeiro</p>
+
 <script type="module">
-import { api, $ } from '/js/ui.js';
+import { api, esc, $ } from '/js/ui.js';
 
 const loginForm = $('#loginForm');
 const panel = $('#panel');
 const statusBox = $('#status');
 const statusText = $('#statusText');
 const statusDetail = $('#statusDetail');
+const who = $('#who');
 const msg = $('#msg');
 const logoutBtn = $('#logoutBtn');
+const btnOff = $('#btnOff');
+const btnOn = $('#btnOn');
 const buttons = ['#loginBtn', '#btnCheck', '#btnOff', '#btnOn'].map(sel => $(sel));
+
+const STATES = {
+  on: { label: 'Site ativo', detail: 'Todas as clientes podem ver o site e agendar normalmente.' },
+  off: { label: 'Site desligado', detail: 'As clientes veem só o aviso de manutenção. O painel continua aberto.' },
+  unknown: { label: 'Não verificado', detail: 'Toque em “Verificar estado” para saber como o site está agora.' }
+};
+
+let offline = null;
 
 function busy(on) {
   buttons.forEach(button => { button.disabled = on; });
+  if (!on) paint();
 }
 
 function setMsg(text, kind) {
@@ -139,30 +176,36 @@ function setMsg(text, kind) {
   msg.className = 'msg' + (kind ? ` ${kind}` : '');
 }
 
-function setStatus(offline, detail) {
-  statusBox.className = `status${offline === null ? '' : offline ? ' off' : ' on'}`;
-  statusText.textContent = offline === null ? 'Não verificado' : offline ? 'Site DESLIGADO' : 'Site ATIVO';
-  statusDetail.textContent = detail || '';
+function paint() {
+  const state = offline === null ? STATES.unknown : offline ? STATES.off : STATES.on;
+  statusBox.className = 'status' + (offline === null ? '' : offline ? ' off' : ' on');
+  statusText.textContent = state.label;
+  statusDetail.textContent = state.detail;
+  btnOff.disabled = offline !== false;
+  btnOn.disabled = offline !== true;
 }
 
 function askLogin(text) {
   loginForm.hidden = false;
   panel.hidden = true;
   logoutBtn.hidden = true;
-  setStatus(null, 'Entre com o e-mail e a senha do painel para controlar o site.');
+  offline = null;
+  paint();
   setMsg(text || '');
 }
 
-function detailFor(offline) {
-  return offline
-    ? 'O site está fora do ar para as clientes. O painel continua aberto.'
-    : 'O site está no ar para as clientes.';
+function showPanel(user) {
+  loginForm.hidden = true;
+  panel.hidden = false;
+  logoutBtn.hidden = false;
+  who.innerHTML = `Conectado como <b>${esc(user.email || user.name)}</b> · gestão do estúdio`;
 }
 
 async function refresh() {
   const data = await api('/api/admin/site-status');
-  setStatus(data.offline, detailFor(data.offline));
-  return data.offline;
+  offline = data.offline;
+  paint();
+  return offline;
 }
 
 async function check() {
@@ -179,16 +222,17 @@ async function check() {
   }
 }
 
-async function toggle(offline) {
-  if (offline && !window.confirm('Desligar o site para as clientes? Nada será apagado.')) return;
+async function toggle(next) {
+  if (next && !window.confirm('Desligar o site para as clientes? Nada será apagado.')) return;
   busy(true);
-  setMsg(offline ? 'Desligando o site…' : 'Religando o site…');
+  setMsg(next ? 'Desligando o site…' : 'Religando o site…');
   try {
-    const data = await api('/api/admin/site-status', { method: 'POST', body: { offline } });
-    setStatus(data.offline, detailFor(data.offline));
+    const data = await api('/api/admin/site-status', { method: 'POST', body: { offline: next } });
+    offline = data.offline;
+    paint();
     setMsg(data.offline
       ? 'Site desligado. Nenhum dado foi apagado — ao religar, tudo volta exatamente como estava.'
-      : 'Site religado. Agendamentos, portfólio e configurações continuam os mesmos.', 'success');
+      : 'Site religado. As clientes voltaram a acessar e agendar.', 'success');
   } catch (error) {
     if (error.status === 401) askLogin('Sua sessão expirou. Entre de novo.');
     else setMsg(error.message, 'error');
@@ -198,15 +242,12 @@ async function toggle(offline) {
 }
 
 async function enter(user) {
-  loginForm.hidden = true;
-  panel.hidden = false;
-  logoutBtn.hidden = false;
+  showPanel(user);
   $('#password').value = '';
   try {
     await refresh();
-    setMsg(`Conectada como ${user.name}.`, 'success');
+    setMsg(`Conectado como ${user.name}.`, 'success');
   } catch (error) {
-    setStatus(null, 'Não foi possível consultar o estado do site agora.');
     setMsg(error.message, 'error');
   }
 }
@@ -221,7 +262,7 @@ loginForm.addEventListener('submit', async event => {
       body: { email: $('#email').value.trim(), password: $('#password').value }
     });
     if (data.user?.role !== 'admin') {
-      askLogin('Esta conta não é de administrador.');
+      askLogin('Esta conta não é de administrador do estúdio.');
       return;
     }
     await enter(data.user);
@@ -233,13 +274,13 @@ loginForm.addEventListener('submit', async event => {
 });
 
 $('#btnCheck').addEventListener('click', check);
-$('#btnOff').addEventListener('click', () => toggle(true));
-$('#btnOn').addEventListener('click', () => toggle(false));
+btnOff.addEventListener('click', () => toggle(true));
+btnOn.addEventListener('click', () => toggle(false));
 
 logoutBtn.addEventListener('click', async () => {
   try { await api('/api/auth/logout', { method: 'POST' }); } catch { /* sessão já encerrada */ }
   $('#password').value = '';
-  askLogin('Você saiu.');
+  askLogin('Você saiu do controle.');
 });
 
 (async () => {
